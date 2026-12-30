@@ -68,16 +68,18 @@ export async function start({port=4171,dir=join(here,".state"),localNames=true,p
     store.peers=pins;
     const docs=documents(id,origins.B);
     const server=createServer(async (req,res)=>{
-      const json=(value,status=200)=>{
-        res.writeHead(status,{"Content-Type":"application/json; charset=utf-8"});
-        res.end(JSON.stringify(value));
+      const head=req.method==="HEAD";
+      const sendBody=(status,type,body)=>{
+        res.writeHead(status,{"Content-Type":type+"; charset=utf-8","Content-Length":Buffer.byteLength(body)});
+        res.end(head?undefined:body);
       };
+      const json=(value,status=200)=>sendBody(status,"application/json",JSON.stringify(value));
       res.setHeader("Cache-Control","no-store");
       res.setHeader("X-Content-Type-Options","nosniff");
       res.setHeader("Referrer-Policy","no-referrer");
       try {
         const path=new URL(req.url,"http://localhost").pathname;
-        if(req.method==="GET"){
+        if(req.method==="GET"||head){
           if(Object.hasOwn(docs,path) || path.startsWith("/offer/") || path==="/issuer.json") {
             res.setHeader("Access-Control-Allow-Origin","*");
             if(path.startsWith("/offer/"))return json(store.offer(path.slice(7)));
@@ -94,8 +96,7 @@ export async function start({port=4171,dir=join(here,".state"),localNames=true,p
           if (assets.has(file)||runtime||file==="/bridge/action-bridge.html"){
             const root=runtime?".":"web";
             const bytes=await readFile(join(here,root,file));
-            res.writeHead(200,{"Content-Type":mime[file.split(".").pop()]+"; charset=utf-8"});
-            return res.end(bytes);
+            return sendBody(200,mime[file.split(".").pop()],bytes);
           }
         }
         if(req.method==="POST" && req.headers["content-type"]==="application/json"){

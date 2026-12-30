@@ -64,6 +64,16 @@ function changeTime(value){
     return {ok:false,reason:e.message};
   }
 }
+// Keep the symbols in this document so rebuilding tickets never refetches the art.
+async function loadVehicles(){
+  const response=await fetch("/vehicles.svg");
+  if(!response.ok)throw Error("Vehicle illustrations unavailable.");
+  const sprite=new DOMParser().parseFromString(await response.text(),"image/svg+xml").documentElement;
+  if(sprite.localName!=="svg")throw Error("Invalid vehicle illustrations.");
+  sprite.style.display="none";
+  sprite.setAttribute("aria-hidden","true");
+  document.body.append(sprite);
+}
 function newTicket(offer){
   const t=offer.data;
   const el=document.createElement("article");
@@ -75,7 +85,7 @@ function newTicket(offer){
     '<div class="journey"><div>DEPARTS<strong></strong></div><span class="line"></span><div>ARRIVES<strong></strong></div></div>'+
     '<div class="tear"></div><div class="terms"></div><footer><span></span><i></i></footer>';
   el.querySelector(".stub b").textContent=t.name;
-  el.querySelector("use").setAttribute("href","/vehicles.svg#"+t.issuer);
+  el.querySelector("use").setAttribute("href","#"+t.issuer);
   el.querySelector(".journey strong").textContent=clock(t.depart);
   el.querySelector(".journey div:last-child strong").textContent=clock(t.arrive);
   const terms=riderTerms(state.offers,t.rider,state.by);
@@ -110,7 +120,7 @@ function emptyCard(role){
   node.className="empty";
   if(role==="B"){
     node.classList.add("rail-preview");
-    node.innerHTML='<svg viewBox="0 0 300 93" aria-hidden="true"><use href="/vehicles.svg#B"/></svg><h3>An earlier train</h3><p>Someone on the train might need to leave later.</p>';
+    node.innerHTML='<svg viewBox="0 0 300 93" aria-hidden="true"><use href="#B"/></svg><h3>An earlier train</h3><p>Someone on the train might need to leave later.</p>';
   }else if(!state.offers.B){
     node.innerHTML='<svg class="mystery" viewBox="0 0 150 82" aria-hidden="true"><g transform="rotate(-10 75 41)" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M24 14H126Q132 14 132 20V33a8 8 0 0 0 0 16V62Q132 68 126 68H24Q18 68 18 62V49a8 8 0 0 0 0-16V20Q18 14 24 14Z"/><path d="M101 14V68" stroke-dasharray="5 4"/><path d="M52 34C52 22 70 23 70 33C70 40 61 40 61 47M61 54V55" stroke-width="5" stroke-linecap="round"/></g></svg><h3>The missing ticket</h3><p>Could a third traveler help if the first two get stuck?</p>';
   }else{
@@ -314,6 +324,7 @@ async function act(){
   if(receipts?.[0]?.status==="unknown")escapeError(Error(receipts[0].error));
 }
 async function start(){
+  void loadVehicles().catch(err=>console.warn(err));
   site=await api("/site.json");
   const ticket=new URL(location.href).searchParams.get("trip");
   page.host=site.id==="A"&&!ticket;
