@@ -4,6 +4,8 @@
 
 Ahmed’s daughter goes on stage at 19:00. His shuttle arrives at 22:00. How can a bus that arrives at 20:00 get him there by 18:00?
 
+Each carrier controls its own tickets. With your permission, their agents share signed offers. One “no” stops the entire exchange.
+
 [Try the guided demo](https://between.xpworx.com/) · [Run locally](#run-locally) · [Read the exchange rules](SPEC.md)
 
 ## Try the exchange
@@ -11,10 +13,12 @@ Ahmed’s daughter goes on stage at 19:00. His shuttle arrives at 22:00. How can
 Start at [Dusk Shuttle](https://between.xpworx.com/) as Ahmed. The guided demo runs in one tab without an account or API key.
 
 1. **Try a two-person swap.** Select **Check Pine Rail** and **Allow read**. Sara’s train arrives in time for Ahmed, but it leaves before she can get away. His shuttle arrives 90 minutes too late for her.
-2. **Bring in the bus.** Select **Use demo link** or paste `https://tide-coach.xpworx.com/coach`. Choose **Connect carrier** and **Allow read**. Sara can take Youssef’s bus. Youssef can take Ahmed’s shuttle. That frees the train for Ahmed.
+2. **Bring in the bus.** Select **Use demo link**, then **Connect carrier** and **Allow read**. The bus arrives at 20:00. Too late for Ahmed, too. So why does it help?
 3. **Change one minute.** Choose **Try 17:59**. The train misses Ahmed’s deadline. Choose **Add one minute**. At 18:00 all three trips fit.
 4. **Test a refusal.** Choose **Review exchange**, select **Test a refusal from the coach company** and confirm. Tide Coach declines. Everyone keeps their original ticket.
 5. **Verify the trade.** Choose **Review again** and confirm with the refusal box clear. Open Ahmed’s record, reload it and choose **Back to exchange**. Repeat for Sara and Youssef. Compare the exchange number across all three sites.
+
+Sara can take Youssef’s bus. Youssef can take Ahmed’s shuttle. That frees the train for Ahmed.
 
 Every trip is still sold out. Ahmed arrives an hour early thanks to a bus he never rides.
 
