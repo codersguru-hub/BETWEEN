@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf8f1">
+<title>BETWEEN · Marrow Point</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap nav">
+    <div class="brand"><svg viewBox="0 0 42 32" width="42" height="32" aria-hidden="true"><path fill="currentColor" d="M0 29 14 3h8L8 29zm12 0L26 3h8L20 29zm12 0 10-18 4 8-6 10z"/></svg>BETWEEN</div>
+    <span class="site" id="site"></span>
+    <nav><button id="chatlink" class="textbtn">Optional chat <span>↓</span></button>
+    <button class="textbtn" id="reset" hidden>↺ &nbsp;Reset demo</button></nav>
+  </div>
+</header>
+<main class="wrap">
+ <section class="intro" id="intro">
+   <div><div class="eyebrow"><i></i> BAY CITY &nbsp; → &nbsp; MARROW POINT &nbsp; / &nbsp; 10 JAN</div>
+   <h1 id="heading">Two can’t swap. <em>Can three?</em></h1>
+   <p id="story">You’re Ahmed. Your daughter goes on stage at <strong>19:00</strong>. Your shuttle arrives at <strong>22:00</strong>.</p></div>
+   <div id="deadline" hidden><label for="by">ARRIVE BY</label>
+     <span class="timebox"><input id="by" type="text" maxlength="5" inputmode="text" value="18:30" aria-label="Arrive by in 24 hour time" autocomplete="off" spellcheck="false"><span><button id="plus" aria-label="One minute later">+</button><button id="minus" aria-label="One minute earlier">−</button></span></span>
+     <button id="challenge" hidden>
+       <span>Would one minute break the whole exchange?</span>
+       <strong id="challenge-time"></strong>
+     </button>
+   </div>
+ </section>
+ <section id="tickets" class="tickets" aria-label="Passenger tickets"></section>
+ <section id="control" class="control" hidden>
+   <div class="message" role="status" aria-live="polite"><strong id="status"></strong><div id="detail"></div></div>
+   <button id="primary" class="primary"></button>
+ </section>
+ <p id="error" role="alert" hidden></p>
+ <div class="fine"><span id="note">Guided demo · Scripted tool selection · Synthetic tickets</span><span id="receipt" hidden></span><button class="textbtn" id="about">How it works ↗</button></div>
+ <section id="assistant" aria-label="Carrier assistant">
+   <h2 id="assistant-title">Ask the agent</h2>
+   <p>Optional live chat · Your messages and tool results go to the AI provider you choose. The ticket demo runs without a key.</p>
+   <div id="agent-app"><div data-ns-slot="header"></div><div class="agentpanels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+ </section>
+</main>
+<dialog id="review" aria-labelledby="review-title">
+  <form method="dialog">
+   <div class="eyebrow">BETWEEN &nbsp; / &nbsp; <span id="purpose"></span></div>
+   <h2 id="review-title"></h2>
+   <p id="explain"></p>
+   <label id="failure" hidden><input type="checkbox" id="refusal"> Test a refusal from the coach company</label>
+   <div class="choices"><button id="cancel" value="cancel" class="textbtn">Cancel</button><button id="accept" value="ok" class="primary"></button></div>
+  </form>
+</dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

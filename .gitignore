@@ -1,0 +1,34 @@
+# Local carrier data, signing keys and provider settings
+/.state/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+
+# Local tooling
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+/.agents/
+/.codex/
+
+# Private working notes, submission drafts, audio and video
+/AGENTS.md
+/HANDOFF.md
+/film/
+
+# Production settings and host-specific deployment tools
+/docs/environment_state.json
+/scripts/check-public.mjs
+/scripts/deploy.ps1
+/scripts/install.sh
+/scripts/update-ui.sh
